@@ -1,0 +1,143 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube AI Adapter V1 — Портфолио</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background: #101827;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+header, main, .video-section {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+header { margin-bottom: 35px; }
+h1 { font-size: 30px; }
+header p, .caption p { color: #aab8ca; }
+h2 { font-size: 23px; margin-bottom: 20px; }
+.video-section { margin-bottom: 45px; }
+video {
+    width: 100%;
+    border-radius: 12px;
+    background: #000;
+    border: 1px solid #34445b;
+}
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+.item {
+    background: #1b293c;
+    border: 1px solid #34445b;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.item img {
+    width: 100%;
+    display: block;
+    cursor: zoom-in;
+}
+.caption { padding: 16px; }
+.caption h3 { margin: 0 0 8px; }
+.caption p { margin: 0; font-size: 14px; }
+#viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.94);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: zoom-out;
+    z-index: 10;
+}
+#viewer img {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+}
+footer {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    color: #aab8ca;
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>YouTube AI Adapter V1</h1>
+<p>Интеллектуальный анализ видео YouTube</p>
+<p>Демонстрация пользовательского интерфейса и возможностей приложения.</p>
+</header>
+
+<section class="video-section">
+<h2>Демонстрация приложения</h2>
+<video controls preload="metadata">
+<source src="media/YouTube_AI_Adapter_Demo.mp4" type="video/mp4">
+Ваш браузер не поддерживает воспроизведение видео.
+</video>
+</section>
+
+<main>
+<h2>Галерея интерфейса</h2>
+<div class="gallery">
+
+<article class="item">
+<img src="images/01-home.jpg" alt="Главный экран" onclick="show(this)">
+<div class="caption"><h3>01. Главный экран</h3><p>Стартовая страница приложения</p></div>
+</article>
+
+<article class="item">
+<img src="images/02-status.jpg" alt="Обработка видео" onclick="show(this)">
+<div class="caption"><h3>02. Обработка видео</h3><p>Статус выполнения задачи</p></div>
+</article>
+
+<article class="item">
+<img src="images/03-result.jpg" alt="Результат анализа" onclick="show(this)">
+<div class="caption"><h3>03. Результат анализа</h3><p>Основной экран результатов</p></div>
+</article>
+
+<article class="item">
+<img src="images/04-result-topics-facts.jpg" alt="Темы и факты" onclick="show(this)">
+<div class="caption"><h3>04. Темы и ключевые факты</h3><p>Структурированное содержание видео</p></div>
+</article>
+
+<article class="item">
+<img src="images/05-history.jpg" alt="История обработки" onclick="show(this)">
+<div class="caption"><h3>05. История обработки</h3><p>История ранее обработанных видео</p></div>
+</article>
+
+<article class="item">
+<img src="images/06-about.jpg" alt="О программе" onclick="show(this)">
+<div class="caption"><h3>06. О программе</h3><p>Информация о YouTube AI Adapter V1</p></div>
+</article>
+
+</div>
+</main>
+
+<div id="viewer" onclick="this.style.display='none'">
+<img id="large" src="" alt="Увеличенный скриншот">
+</div>
+
+<script>
+function show(img) {
+    document.getElementById('large').src = img.src;
+    document.getElementById('viewer').style.display = 'flex';
+}
+</script>
+
+<footer>
+YouTube AI Adapter V1 — демонстрационный проект.
+</footer>
+</body>
+</html>
